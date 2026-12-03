@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Healthy Me – The Wellbeing Challenge</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1427;--panel:#13223b;--line:#30425f;--text:#f1f5ff;--muted:#becbe1;--mint:#83efcf;--accent:var(--mint);font-family:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#1d3353,transparent 55%),var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button,.choice{border-radius:12px}button:focus-visible,input:focus-visible+label,summary:focus-visible{outline:3px solid var(--mint);outline-offset:4px}h1,h2,h3,p{margin:0 0 .65rem}h1,h2,h3{line-height:1.15}h1{font-size:clamp(2rem,5vw,4rem);letter-spacing:-.045em}h2{font-size:clamp(1.4rem,2.5vw,2rem)}small{font-size:.875rem}.muted{color:var(--muted)}.eyebrow{font-size:.875rem;text-transform:uppercase;letter-spacing:.14em;font-weight:750;color:var(--accent)}.wrap{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,54px)}
+header{border-bottom:1px solid var(--line);background:#0c172a}header .wrap{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.1em}.brand svg{color:var(--mint)}main{padding-block:clamp(24px,5vw,55px)!important}footer{border-top:1px solid var(--line);padding:16px 0;color:var(--muted);font-size:.875rem}
+.panel{background:linear-gradient(145deg,#192b46,var(--panel) 70%);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,30px);min-width:0}.hero{padding:clamp(20px,5vw,60px)}.hero h1{font-size:clamp(3rem,8vw,6.25rem);margin:.25rem 0;color:#fff}.intro{max-width:61ch;margin:1rem 0 1.8rem}.privacy{margin:1.2rem 0 0;max-width:72ch}.welcome-levels,.levels,.results-grid,.scenarios{display:grid;gap:10px}.welcome-levels,.levels{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:22px}.tile{background:#0d1a30;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0;font-size:.875rem}.tile svg{display:block;margin-bottom:8px;color:var(--accent)}.tile strong{display:block}.tile[aria-current]{border-color:var(--accent);box-shadow:inset 0 3px var(--accent)}.tile.unlocked{animation:unlock .65s ease-out}.tile.complete{border-bottom:2px solid var(--accent)}
+.primary,.secondary{padding:.72rem 1rem;min-height:44px;font-weight:750;border:1px solid transparent;transition:background .2s,transform .2s}.primary{background:var(--mint);color:#08231e}.primary:not(:disabled):hover{background:#adf8e4;transform:translateY(-1px)}.secondary{background:#182944;color:var(--text);border-color:#546986}.secondary:hover{background:#233a5b}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}.wheel{position:sticky;top:14px}.wheel h2{font-size:1.35rem}.wheel svg{display:block;width:100%;max-width:430px;margin:auto;overflow:visible}.wheel-key{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;list-style:none;padding:0;margin:8px 0 0}.wheel-key li{padding-left:8px;border-left:3px solid var(--accent);font-size:.875rem}.wheel-key strong,.wheel-key span{display:block}.wheel-key .active{background:#263957;border-radius:4px}.wheel-key span{color:var(--muted)}
+.progress{margin-bottom:15px}.progress-label{display:flex;justify-content:space-between;gap:10px;margin-bottom:5px;font-size:.9rem}.track{height:7px;border-radius:10px;background:#344764;overflow:hidden}.fill{width:0;height:100%;background:var(--accent);border-radius:inherit;transition:width .35s ease}.category-progress{margin:14px 0 24px}.statement{font-size:clamp(1.2rem,2vw,1.55rem);font-weight:700;line-height:1.35;margin-bottom:14px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{margin-bottom:8px}.options{display:grid;gap:7px}.options input{position:absolute;width:1px;height:1px;opacity:0}.choice{display:flex;align-items:center;gap:10px;min-height:44px;padding:7px 11px;border:1px solid #4a6080;background:#0f1d33;cursor:pointer}.choice:hover{background:#203652}.choice b{display:grid;place-items:center;min-width:27px;height:27px;border-radius:7px;background:#293e5c}.options input:checked+label{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#223651}.options input:disabled+label{cursor:default}.feedback{margin-top:14px;padding:12px 14px;border-left:3px solid var(--mint);background:#102b32;border-radius:8px}.feedback p:last-child{margin:0}
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);color:var(--accent);border-radius:12px;padding:8px 11px;font-weight:750;margin:5px 0 13px}.badge svg{flex:none}.results-grid,.scenarios{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.results-grid .panel{border-top:3px solid var(--accent);padding:18px}.results-grid h3{margin-top:6px}.status{color:var(--accent);font-weight:700}.review-list{padding-left:1.2em}.review-list li+li{margin-top:.35rem}.scenario-list{margin-top:24px}.scenarios .panel{padding:16px}.scenarios .options{margin-bottom:10px}.celebrate{animation:arrive .55s ease-out}.results-top{margin-bottom:16px}dialog{max-width:min(440px,calc(100% - 28px));color:var(--text);box-shadow:0 18px 80px #0009}dialog::backdrop{background:#070e1bd9}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}:focus{scroll-margin:14px}
+@keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes unlock{from{box-shadow:inset 0 0 0 2px var(--accent),0 0 20px var(--accent)}to{box-shadow:inset 0 3px var(--accent)}}
+@media(max-width:900px){.welcome-levels,.levels,.results-grid,.scenarios{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.wheel{position:static}.scenarios{grid-template-columns:1fr}.wheel svg{max-width:345px}}
+@media(max-width:500px){.welcome-levels,.levels,.results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:16px}.tile{padding:9px}.brand{letter-spacing:.04em}header .secondary{font-size:.875rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{:root{color-scheme:light;--text:#111;--muted:#333}body,header,.panel,.wheel-key .active{background:#fff!important;color:#111}.wrap{max-width:none;padding:0}header,footer,button,.scenario-list,.no-print,dialog{display:none!important}main{padding:0!important}.layout{display:block}.panel{border:1px solid #777;padding:12px;break-inside:avoid}.wheel{position:static}.wheel svg{max-width:285px}.wheel svg text{fill:#111}.results-grid{display:grid;grid-template-columns:1fr 1fr}.badge,.status,.eyebrow{color:#111}.results-top{margin:0}.wheel-key{grid-template-columns:repeat(3,1fr)}}
+
+/* Classroom dashboard and stable question layout */
+@media screen {
+  :root{--bg:#101a2b;--panel:#172439;--line:#31425b;--mint:#99e4d0}
+  body{background:var(--bg);scrollbar-gutter:stable}
+  header{background:#121e30}
+  header .wrap{min-height:62px}
+  main.wrap{padding-block:clamp(20px,3vw,36px)!important}
+  .panel{background:var(--panel);border-radius:15px}
+  .hero{border-top:4px solid var(--mint);background:linear-gradient(120deg,#1c2e48,#152236)}
+  .hero h1{font-size:clamp(2.75rem,7vw,5rem)}
+  .hero h2{color:#dbe6f7;font-weight:550}
+  .tile{border-radius:9px;background:#152135}
+  .levels .tile{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:8px;align-content:start;align-items:start}
+  .levels .tile svg{width:18px;height:18px;margin:2px 0 0}
+  .levels .tile span{grid-column:2}
+  .levels .tile.complete{border-bottom:1px solid var(--line)}
+  .levels .tile[aria-current]{background:#23324a;box-shadow:inset 0 2px var(--accent)}
+  .activity-panel{padding:clamp(15px,2.4vw,26px);border-top:3px solid var(--accent)}
+  .category-progress{margin:12px 0 18px}
+  .statement{min-block-size:2.7em;margin-bottom:10px}
+  .question-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .question-options.rating{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .rating .choice{justify-content:center;font-variant-numeric:tabular-nums}
+  @media(max-width:480px){.question-options.rating{grid-template-columns:repeat(5,minmax(0,1fr))}.rating .choice{padding-inline:3px}}
+  .choice{background:#142035;border-radius:8px}
+  .choice b{background:#2b3c55}
+  #answer-options:disabled input:not(:checked)+label:hover{background:#142035}
+  #answer-options:disabled input:checked+label{background:#243550}
+  .question-actions{display:grid;grid-template-columns:minmax(0,11rem);margin-top:12px}
+  .question-actions button{grid-area:1/1;border-radius:8px;transform:none!important}
+  .question-feedback{display:grid;margin-top:12px}
+  .question-feedback .feedback{grid-area:1/1;margin:0;background:#142a36;border-radius:8px}
+  .question-feedback .feedback-size{visibility:hidden;pointer-events:none}
+  .wheel{border-top:3px solid #586e90}
+  .wheel-key{gap:8px 12px}
+  @media(max-width:480px){.question-options{grid-template-columns:1fr}.statement{min-block-size:3.9em}}
+}
+
+@media screen {
+  :root{color-scheme:light;--bg:#eef3f9;--panel:#fff;--line:#c8d4e2;--text:#162840;--muted:#40536c;--mint:#176b63}
+  header{background:#fff}
+  .panel{box-shadow:0 6px 20px #1a3a6210}
+  .hero{background:linear-gradient(120deg,#fff 20%,#e2edf9)}
+  .hero h1{color:#172c49}
+  .hero h2{color:#354d69}
+  .tile{background:#f7f9fc}
+  .levels .tile[aria-current]{background:#eaf1fa}
+  .primary{background:#176b63;color:#fff}
+  .primary:not(:disabled):hover{background:#105750}
+  .secondary{background:#fff;color:var(--text);border-color:#7c91ad}
+  .secondary:hover{background:#eaf1fa}
+  .track{background:#dce5ef}
+  .choice,#answer-options:disabled input:not(:checked)+label:hover{background:#f7f9fc;border-color:#94a6bd}
+  .choice:hover{background:#e7eff9}
+  .choice b{background:#e2eaf4;color:#304965}
+  .options input:checked+label,#answer-options:disabled input:checked+label{background:#e8eff8}
+  .wheel-key .active{background:#eaf1fa}
+  .feedback,.question-feedback .feedback{background:#e8f5f1}
+  dialog::backdrop{background:#24364e70}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand" id="brand"></div><button type="button" class="secondary" id="restart" hidden>Restart Challenge</button></div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap">HEALTHY ME · PSHE learning activity</div></footer>
+<div id="wheel-live" class="sr" role="status" aria-atomic="true"></div>
+<dialog class="panel" id="restart-dialog" aria-labelledby="restart-title">
+<h2 id="restart-title">Restart the challenge?</h2><p>All answers, progress and badges from this session will be cleared.</p>
+<div class="actions"><button type="button" class="secondary" id="keep-playing" autofocus>Keep Playing</button><button type="button" class="primary" id="confirm-restart">Restart Challenge</button></div>
+</dialog>
+<noscript><p class="wrap">Enable JavaScript in your browser to play the challenge.</p></noscript>
+<script>
+'use strict';
+const categories = [
+  {
+    name:'Sleep & Rest', colour:'#7046ab', badge:'Rest Explorer',
+    icon:'<path d="M20.5 15.5A9 9 0 0 1 8.5 3.5a9 9 0 1 0 12 12Z"/><path d="M17 3v6m-3-3h6"/>',
+    recommendation:'Regular sleep routines and sufficient rest can support concentration, learning and physical health.',
+    questions:[
+      ['Getting enough sleep helps students concentrate at school.',1,'Sufficient sleep supports attention and memory, both of which are useful when learning.','Sleep and concentration'],
+      ['Sleeping for only a few hours is usually enough for teenagers.',0,'Teenagers generally need much more than a few hours of sleep. Sufficient sleep supports learning, energy and development.','Sufficient sleep'],
+      ['Having a regular bedtime can improve sleep quality.',1,'A consistent bedtime helps the body settle into a predictable sleep–wake rhythm.','Bedtime routines'],
+      ['How often can bedtime notifications or stimulating screen content make it harder to wind down?',1,'Bright screens, stimulating content and notifications can make it harder to wind down. A quieter activity can help prepare the body for sleep.','Screens and winding down','frequency'],
+      ['How helpful could a short rest break be for a class that has been concentrating on a demanding task for a long time?',1,'A short pause from a demanding task can help people recharge and return with renewed focus.','Restorative breaks','rating']
+    ]
+  },
+  {
+    name:'Physical Activity',colour:'#a34c13',badge:'Active Living Explorer',
+    icon:'<path d="M2 13h5l3-7 4 12 3-5h5"/>',
+    recommendation:'Walking, dancing, cycling and other accessible activities can contribute to physical wellbeing.',
+    questions:[
+      ['Regular physical activity can benefit both physical and mental wellbeing.',1,'Movement can help build physical fitness and support mood and wellbeing.','Physical and mental benefits'],
+      ['Only competitive sports count as physical activity.',0,'Physical activity includes everyday movement such as walking, dancing and active play. Competition is optional.','Everyday movement'],
+      ['Taking movement breaks during the day can be beneficial.',1,'Short movement breaks can interrupt long periods of sitting and help people feel more alert.','Movement breaks'],
+      ['How often can activities like walking and dancing count towards physical activity when someone takes part in them?',2,'Walking and dancing are both ways to move and build activity into everyday life.','Accessible activities','frequency'],
+      ['How helpful is the advice ‘Exercise must be exhausting to be worthwhile’ for a school activity club?',0,'Movement at many intensities can be beneficial. A brisk walk is one example of activity that need not be exhausting.','Activity intensity','rating']
+    ]
+  },
+  {
+    name:'Personal Hygiene',colour:'#00766e',badge:'Hygiene Explorer',
+    icon:'<path d="M12 3c-3 4-7 8-7 12a7 7 0 0 0 14 0c0-4-4-8-7-12Z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+    recommendation:'Consistent hygiene routines can help protect individuals and the wider community.',
+    questions:[
+      ['Washing hands helps prevent the spread of germs.',1,'Washing hands with soap and water removes germs that could otherwise spread to people, food or surfaces.','Handwashing and germs'],
+      ['How helpful is the advice ‘Brush your teeth once a week’ for protecting teeth from decay?',0,'Brushing twice a day with fluoride toothpaste helps remove plaque and protect teeth from decay.','Regular toothbrushing','rating'],
+      ['Keeping shared spaces clean benefits everyone.',1,'Keeping shared spaces clean can reduce the spread of germs and make those spaces more pleasant to use.','Shared spaces'],
+      ['How often should pupils use soap when washing their hands before preparing food?',2,'Hands can carry germs even when they look clean. Soap and water help remove germs that are too small to see.','Why soap matters','frequency'],
+      ['Regular personal hygiene routines can help prevent health problems.',1,'Habits such as washing hands and brushing teeth help reduce the chance of some infections and tooth decay.','Consistent hygiene routines']
+    ]
+  },
+  {
+    name:'Emotional Wellbeing',colour:'#235fa8',badge:'Emotional Awareness Explorer',
+    icon:'<path d="M20.8 8.6c0 4.1-8.8 9.9-8.8 9.9S3.2 12.7 3.2 8.6a4.5 4.5 0 0 1 8.8-1.2 4.5 4.5 0 0 1 8.8 1.2Z"/>',
+    recommendation:'Recognising emotions, taking appropriate breaks and seeking support are useful wellbeing strategies.',
+    questions:[
+      ['Experiencing different emotions is a normal part of life.',1,'Emotions can change as situations change. Recognising and naming them can help people decide how to respond.','Recognising emotions'],
+      ['Asking for help is a sign of weakness.',0,'Asking a trusted person for help can take courage and make a difficult situation easier to manage.','Seeking support'],
+      ['Making mistakes is a natural part of learning.',1,'Mistakes can show which ideas or skills need more practice. Feedback can help guide the next attempt.','Learning from mistakes'],
+      ['How often can a short pause help someone manage stress during a difficult school task?',1,'A short pause during a challenging task can give people space to settle and think about what to do next.','Pausing during stressful tasks','frequency'],
+      ['How helpful could it be to talk to a trusted teacher when a problem feels difficult to manage alone?',1,'People can choose when and with whom to talk. Sharing concerns with a trusted person can help them find support.','Talking to a trusted person','rating']
+    ]
+  },
+  {
+    name:'Social Relationships',colour:'#287344',badge:'Positive Relationships Explorer',
+    icon:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m3-15a3 3 0 0 1 0 6m3 9v-2a4 4 0 0 0-3-4"/>',
+    recommendation:'Respect, kindness, active listening and personal boundaries contribute to positive relationships.',
+    questions:[
+      ['Respect and kindness contribute to positive relationships.',1,'Treating others with consideration helps build trust and makes it easier to cooperate.','Respect and kindness'],
+      ['Friends must always agree with each other.',0,'Friends can have different interests and opinions. Respectful disagreement is part of many positive relationships.','Respectful disagreement'],
+      ['Listening carefully can improve communication.',1,'Paying attention and checking what someone means can help people understand each other.','Active listening'],
+      ['How often should pupils respect a classmate’s personal boundaries?',2,'Asking permission and accepting someone’s answer helps others feel respected and supports trust.','Personal boundaries','frequency'],
+      ['How helpful is ignoring the other group’s ideas when trying to find a fair solution?',0,'Listening to each viewpoint helps people understand the disagreement and look for a fair solution.','Resolving disagreements','rating']
+    ]
+  },
+  {
+    name:'Digital Wellbeing',colour:'#a33169',badge:'Digital Balance Explorer',
+    icon:'<rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 20h8m-4-4v4"/>',
+    recommendation:'Balancing online and offline activities and practising online safety can support wellbeing.',
+    questions:[
+      ['Taking regular breaks from screens can be beneficial.',1,'Looking away from a screen and moving regularly can help reduce eye discomfort and give the body a change of position.','Screen breaks'],
+      ['How helpful is it for account safety to share a school password with an online stranger?',0,'Passwords protect accounts and should be kept private. If an account seems at risk, a trusted adult or school staff member can help.','Password safety','rating'],
+      ['Balancing online and offline activities can support wellbeing.',1,'Making room for both online and offline activities can support learning, rest, movement and relationships.','Online and offline balance'],
+      ['Respectful behaviour is important both online and offline.',1,'Digital messages affect real people. Using respectful language and asking before sharing someone else’s content are ways to show consideration.','Respectful online communication'],
+      ['How often can devices interrupt concentration or make it harder to wind down, depending on how and when they are used?',1,'Notifications can interrupt focus, and using devices near bedtime can make it harder to wind down. Pausing notifications can help during focused work.','Devices, focus and sleep','frequency']
+    ]
+  }
+];
+const scenarios = [
+  ['A class is preparing for a morning quiz. One group suggests that a few hours of sleep is plenty if they revise late. Another suggests a regular bedtime before school days. Which strategy would help the group prepare?',
+    ['Leave all revision until just before bed','Plan revision earlier and keep a regular bedtime','Rely on a short sleep before each quiz'],1,'A regular routine and enough sleep support attention and memory.'],
+  ['During a long indoor project, Nia’s group wants a movement break. Some students do not play competitive sport. What could the group suggest?',
+    ['Skip movement unless everyone joins a sports team','Wait until someone can organise an exhausting workout','Offer a short walk or a few minutes of dancing'],2,'Walking and dancing count as physical activity, and short breaks can interrupt long periods of sitting.'],
+  ['Before a class picnic, Arlo’s hands look clean after playing outside. What could the group do before preparing food?',
+    ['Wash their hands with soap and water','Check their hands for visible marks only','Wipe their hands on a dry sleeve'],0,'Soap and water help remove germs that may be present even when hands look clean.'],
+  ['During rehearsal, Sam keeps missing a cue and feels frustrated. Which strategy could help Sam get back to learning?',
+    ['Keep repeating the cue without a pause','Take a short break and ask a trusted teacher for feedback','Hide the difficulty and skip the rehearsal'],1,'A brief pause can help Sam regroup, and feedback can guide the next attempt.'],
+  ['Two students have different ideas for a class display. What could help their group decide how to use the space?',
+    ['Use only the idea of the person who speaks first','Ask everyone to agree before explaining their ideas','Listen to both ideas and look for a fair solution'],2,'Listening carefully makes it easier to understand different viewpoints and agree on a way forward.'],
+  ['A stranger in a game chat asks Dev for a school account password. What should Dev do?',
+    ['Keep the password private and ask a trusted adult for help','Share the password if the person promises to keep it private','Send the password in a private message'],0,'Keeping passwords private protects accounts. A trusted adult can help when a request seems suspicious.']
+];
+const app = document.getElementById('app');
+const restart = document.getElementById('restart');
+const dialog = document.getElementById('restart-dialog');
+const wheelLive = document.getElementById('wheel-live');
+const circleCheck = '<path d="m7 12 3 3 7-7"/><circle cx="12" cy="12" r="9"/>';
+const medal = '<path d="m7 14-2 7 5-2 2 1m5-6 2 7-5-2-2 1"/><circle cx="12" cy="9" r="6"/><path d="m10 9 1.3 1.3L14 8"/>';
+const mark = '<path d="M12 2 22 8v8l-10 6-10-6V8Z"/><path d="M7 12h3l2-4 2 8 2-4h1"/>';
+function icon(path, size=25) {
+  return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
+}
+document.getElementById('brand').innerHTML = icon(mark)+'HEALTHY ME';
+const choices = ['Strongly disagree','Disagree','Not sure','Agree','Strongly agree'];
+const scale = [0,1,2,4,4];
+const formats = {
+  agreement:{options:choices, instruction:'How far do you agree with this statement?'},
+  frequency:{options:['Never','Sometimes','Always'], instruction:'Choose the frequency that best fits.'},
+  rating:{options:Array.from({length:10},(_,index)=>String(index+1)), instruction:'Rate how helpful the strategy is. 1 = Not helpful at all · 10 = Very helpful.'}
+};
+const frequencyScores = [[4,2,0],[1,4,1],[0,2,4]];
+const ratingScores = [0,0,0,1,2,2,3,4,4,4];
+const total = categories.reduce((sum, category) => sum + category.questions.length, 0);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let state, visual, frame;
+function clearState() {
+  cancelAnimationFrame(frame);
+  visual = Array(categories.length).fill(null);
+  state = {screen:'welcome', level:0, question:0, answers:categories.map(() => []), unlock:false};
+  wheelLive.textContent = '';
+}
+function score(key, response, format='agreement') {
+  if (format==='frequency') return frequencyScores[key][response];
+  if (format==='rating') return ratingScores[key ? response : 9-response];
+  return scale[key ? response : choices.length-1-response];
+}
+function stats(index) {
+  const answers = state.answers[index];
+  const points = answers.reduce((sum, answer) => sum + answer.points, 0);
+  return {count:answers.length, percent:answers.length ? Math.round(100*points/(4*answers.length)) : null};
+}
+function badge(name) { return '<div class="badge">'+icon(medal)+'<span>'+name+'</span></div>'; }
+function accent(category) { return ' style="--accent:'+category.colour+'"'; }
+function tiles(welcome=false) {
+  return '<div class="'+(welcome?'welcome-levels':'levels')+'" aria-label="Wellbeing levels">'+categories.map((category,index) => {
+    const count = stats(index).count;
+    const active = !welcome && state.level===index;
+    const complete = count===5;
+    const status = complete ? 'Complete' : active ? count+' of 5 answered' : 'Locked';
+    return '<div class="tile'+(complete?' complete':'')+(active&&state.unlock?' unlocked':'')+'"'+accent(category)+(active?' aria-current="step"':'')+'>'+icon(complete?circleCheck:category.icon,22)+'<strong>'+category.name+'</strong>'+(!welcome?'<span class="muted">'+status+'</span>':'')+'</div>';
+  }).join('')+'</div>';
+}
+function progress(label,value,max,id) {
+  return '<div class="progress" id="'+id+'"><div class="progress-label"><span>'+label+'</span><strong>'+value+' / '+max+'</strong></div><div class="track" role="progressbar" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="'+max+'" aria-valuenow="'+value+'"><div class="fill" style="width:'+100*value/max+'%"></div></div></div>';
+}
+function wheel() {
+  return '<aside class="panel wheel" aria-labelledby="wheel-title"><h2 id="wheel-title">Your Wellbeing Awareness Wheel</h2><p class="muted"><small>This wheel represents your understanding of general wellbeing concepts. It does not measure your personal health or lifestyle.</small></p><svg id="radar" viewBox="0 0 390 304" aria-hidden="true"></svg><ul class="wheel-key" id="wheel-key"></ul></aside>';
+}
+const labelPositions = [[195,19],[343,87],[343,224],[195,281],[47,224],[47,87]];
+const chartLabels = [['Sleep & Rest'],['Physical','Activity'],['Personal','Hygiene'],['Emotional','Wellbeing'],['Social','Relationships'],['Digital','Wellbeing']];
+function polar(index,value) {
+  const angle = Math.PI*index/3-Math.PI/2;
+  return [195+101*value*Math.cos(angle),151+101*value*Math.sin(angle)].map(n=>n.toFixed(2));
+}
+function updateWheel(animate) {
+  const radar = document.getElementById('radar');
+  if (!radar) return;
+  const target = categories.map((_,index)=>stats(index).percent);
+  const origin = visual.slice();
+  const active = state.screen==='results' ? -1 : state.level;
+  const rings = [0.25,0.5,0.75,1].map(radius=>'<polygon fill="none" stroke="#788ca5" points="'+categories.map((_,index)=>polar(index,radius).join(',')).join(' ')+'"/>').join('');
+  const axes = categories.map((category,index)=>{
+    const [x,y] = polar(index,1);
+    const [lx,ly] = labelPositions[index];
+    return '<line x1="195" y1="151" x2="'+x+'" y2="'+y+'" stroke="'+(index===active?category.colour:'#788ca5')+'" stroke-width="'+(index===active?2.5:1)+'"/><text x="'+lx+'" y="'+ly+'" text-anchor="middle" fill="'+category.colour+'" font-size="13" font-weight="'+(index===active?800:650)+'">'+chartLabels[index].map((line,row)=>'<tspan x="'+lx+'" dy="'+(row?15:0)+'">'+line+'</tspan>').join('')+'</text>';
+  }).join('');
+  radar.innerHTML = rings+axes+'<g id="radar-data"></g>';
+  const data = document.getElementById('radar-data');
+  document.getElementById('wheel-key').innerHTML = categories.map((category,index)=>{
+    const {count,percent} = stats(index);
+    const status = count===0 ? 'Incomplete' : count===5 ? 'Complete' : count+'/5 answered';
+    return '<li'+accent(category)+(index===active?' class="active" aria-current="true"':'')+'><strong>'+category.name+'</strong><span>'+(percent===null?'':percent+'% · ')+status+'</span></li>';
+  }).join('');
+  cancelAnimationFrame(frame);
+  function draw(fraction) {
+    visual = target.map((value,index)=>value===null?null:(origin[index]??0)+(value-(origin[index]??0))*fraction);
+    const vertices = visual.map((value,index)=>polar(index,(value??0)/100));
+    const polygon = target.every(value=>value!==null)
+      ? '<polygon points="'+vertices.map(point=>point.join(',')).join(' ')+'" fill="#177d73" fill-opacity=".19" stroke="#177d73" stroke-width="2"/>' : '';
+    const sectors = polygon ? '' : visual.map((value,index)=>{
+      if (value===null || value===0) return '';
+      const radius = value/100;
+      const edgeRadius = radius*Math.sqrt(3)/2;
+      const points = [[195,151],polar(index-.5,edgeRadius),vertices[index],polar(index+.5,edgeRadius)];
+      return '<polygon points="'+points.map(point=>point.join(',')).join(' ')+'" fill="'+categories[index].colour+'" fill-opacity=".34"/>';
+    }).join('');
+    data.innerHTML = polygon+sectors+visual.map((value,index)=>{
+      if(value===null) return '';
+      const [x,y] = vertices[index];
+      const [endX,endY] = polar(index,1);
+      const colour = categories[index].colour;
+      const complete = stats(index).count===5;
+      const offset = index*4;
+      return '<line x1="195" y1="151" x2="'+x+'" y2="'+y+'" stroke="'+colour+'" stroke-width="4" '+(complete?'':'stroke-dasharray="5 4"')+'/><circle cx="'+endX+'" cy="'+endY+'" r="3" fill="'+(complete?colour:'#ffffff')+'" stroke="'+colour+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(value===0?3+offset/4:5)+'" fill="'+(complete&&value>0?colour:'#ffffff')+'" stroke="'+colour+'" stroke-width="2"/>';
+    }).join('');
+  }
+  if(!animate || reducedMotion.matches) { draw(1); return; }
+  const start = performance.now();
+  function tick(now) {
+    const fraction = Math.min(1,(now-start)/420);
+    draw(1-(1-fraction)**3);
+    if(fraction<1) frame = requestAnimationFrame(tick);
+  }
+  draw(0);
+  frame = requestAnimationFrame(tick);
+}
+function renderWelcome() {
+  app.innerHTML = '<section class="panel hero" aria-labelledby="welcome-heading"><p class="eyebrow">Discover. Learn. Grow.</p><h1 id="welcome-heading" tabindex="-1">HEALTHY ME</h1><h2>The Wellbeing Challenge</h2><p class="intro muted">Explore six important areas of wellbeing. Complete 30 challenges, develop your understanding of healthy habits and build your Wellbeing Awareness Wheel.</p>'+tiles(true)+'<button class="primary" id="start">START YOUR CHALLENGE</button><p class="privacy muted"><small>This activity explores general knowledge about wellbeing. You will not be asked to share personal information or private experiences.</small></p></section>';
+  document.getElementById('start').onclick = () => {
+    state.screen='question';
+    state.unlock=true;
+    render();
+  };
+}
+function renderActivity() {
+  const {level,question,screen} = state;
+  const category = categories[level];
+  const answered = state.answers.reduce((sum,answers)=>sum+answers.length,0);
+  const levelDone = screen==='level';
+  const lastLevel = level===categories.length-1;
+  const [prompt,,explanation,,kind='agreement'] = category.questions[question];
+  const {options,instruction} = formats[kind];
+  app.innerHTML = '<div id="overall">'+progress('Overall progress',answered,total,'overall-progress')+'</div><div id="levels">'+tiles()+'</div><div class="layout"><section class="panel activity-panel'+(levelDone?' celebrate':'')+'"'+accent(category)+' aria-labelledby="activity-heading"><p class="eyebrow">Level '+(level+1)+' of '+categories.length+'</p><h1 id="activity-heading" tabindex="-1" style="font-size:clamp(1.65rem,3vw,2.4rem)">'+(levelDone?'Level Complete':category.name)+'</h1><div class="category-progress" id="category-progress">'+progress(category.name+' progress',stats(level).count,5,'level-progress')+'</div>'+(levelDone
+    ? badge(category.badge)+'<p>You completed all five '+category.name.toLowerCase()+' challenges.</p><div class="actions"><button class="primary" id="advance">'+(lastLevel?'View Results':'Continue to Next Level')+'</button></div>'
+    : '<p class="eyebrow">Question '+(level*5+question+1)+' of '+total+'</p><p class="statement" id="statement">'+prompt+'</p><form id="question-form" autocomplete="off"><fieldset id="answer-options" aria-describedby="statement"><legend class="muted">'+instruction+'</legend><div class="options question-options '+kind+'">'+options.map((choice,index)=>'<input type="radio" name="answer" id="answer-'+index+'" value="'+index+'" required><label class="choice" for="answer-'+index+'">'+(kind==='rating'?'':('<b aria-hidden="true">'+(index+1)+'</b>'))+choice+'</label>').join('')+'</div></fieldset><div class="actions question-actions"><button class="primary" id="submit" type="submit" disabled>Submit Answer</button><button class="primary" id="advance" type="button" hidden>'+(question===4?'Finish Level':'Next Question')+'</button></div><div class="question-feedback"><div class="feedback feedback-size" aria-hidden="true"><p><strong>That matches the wellbeing principle.</strong></p><p>'+explanation+'</p></div><div id="feedback" class="feedback" hidden></div></div></form>')+'</section>'+wheel()+'</div>';
+  document.getElementById('advance').onclick = advance;
+  if (!levelDone) {
+    const form = document.getElementById('question-form');
+    form.reset();
+    const submit = document.getElementById('submit');
+    submit.disabled = true;
+    form.onchange = () => {
+      submit.disabled = !form.querySelector('input[name="answer"]:checked');
+    };
+    form.onsubmit = submitAnswer;
+  }
+  state.unlock=false;
+  updateWheel(false);
+}
+function submitAnswer(event) {
+  event.preventDefault();
+  const {level,question,screen} = state;
+  const response = new FormData(event.currentTarget).get('answer');
+  if (screen!=='question' || response===null || state.answers[level].length!==question) return;
+  const [,key,explanation,,kind] = categories[level].questions[question];
+  const points = score(key,Number(response),kind);
+  state.answers[level].push({points});
+  const options = document.getElementById('answer-options');
+  options.disabled = true;
+  document.getElementById('submit').hidden=true;
+  document.getElementById('advance').hidden=false;
+  const feedback = document.getElementById('feedback');
+  const lead = points===4 ? 'That matches the wellbeing principle.' : points===2 ? 'Here’s how to think about it.' : 'This is a useful idea to revisit.';
+  feedback.innerHTML = '<p><strong>'+lead+'</strong></p><p>'+explanation+'</p>';
+  feedback.hidden=false;
+  const count = stats(level).count;
+  const answered = state.answers.reduce((sum,answers)=>sum+answers.length,0);
+  for (const [id,value,max] of [['overall-progress',answered,total],['level-progress',count,5]]) {
+    const element = document.getElementById(id);
+    element.querySelector('strong').textContent = value+' / '+max;
+    element.querySelector('[role=progressbar]').setAttribute('aria-valuenow',value);
+    element.querySelector('.fill').style.width = 100*value/max+'%';
+  }
+  document.getElementById('levels').innerHTML=tiles();
+  updateWheel(true);
+  wheelLive.textContent=lead+' '+explanation+' '+categories[level].name+' understanding '+stats(level).percent+' per cent.';
+  document.getElementById('advance').focus({preventScroll:true});
+}
+function advance() {
+  const sameLevel = state.screen==='question' && state.question<4;
+  if (state.screen==='question') {
+    if(state.answers[state.level].length!==state.question+1) return;
+    if(state.question===4) state.screen='level';
+    else state.question++;
+  } else if(state.screen==='level') {
+    if(state.level===categories.length-1) state.screen='results';
+    else {
+      state.level++;
+      state.question=0;
+      state.screen='question';
+      state.unlock=true;
+    }
+  }
+  render(true,!sameLevel);
+}
+function renderResults() {
+  const revision = categories.map((category,index)=>({
+    category,index,...stats(index),
+    topics:category.questions.map((question,position)=>({question,points:state.answers[index][position].points}))
+      .filter(topic=>topic.points<4).sort((a,b)=>a.points-b.points).map(topic=>topic.question)
+  })).sort((a,b)=>a.percent-b.percent || b.topics.length-a.topics.length);
+  const cards = categories.map((category,index)=>{
+    const {percent,topics} = revision.find(item=>item.index===index);
+    const understanding = percent>=80?'Strong Understanding':percent>=60?'Developing Understanding':'Explore Further';
+    return '<article class="panel"'+accent(category)+'><p class="status">'+percent+'% · '+understanding+'</p><h3>'+category.name+'</h3>'+badge(category.badge)+'<p>'+category.recommendation+'</p>'+(topics.length?'<p><strong>Topics to revisit</strong></p><ul class="review-list">'+topics.map(topic=>'<li>'+topic[3]+'</li>').join('')+'</ul>':'')+'</article>';
+  }).join('');
+  const priorities = revision.filter(item=>item.topics.length).slice(0,3);
+  const suggestions = priorities.length
+    ? priorities.map(({category,topics})=>'<li><strong>'+category.name+'</strong> · '+topics[0][3]+'. '+topics[0][2]+'</li>').join('')
+    : '<li>Explore how regular sleep supports concentration and how screen breaks can fit into a school day.</li><li>Practise comparing ways fictional classmates could resolve a disagreement respectfully.</li>';
+  const scenarioOrder = priorities.map(item=>item.index);
+  for (const index of [0,3,5,1,2,4]) {
+    if (scenarioOrder.length===3) break;
+    if (!scenarioOrder.includes(index)) scenarioOrder.push(index);
+  }
+  app.innerHTML='<section class="results-top celebrate"><h1 tabindex="-1">CHALLENGE COMPLETE</h1><p>You have explored six essential areas of wellbeing.</p>'+badge('Wellbeing Champion')+'<div class="actions no-print"><button class="secondary" id="print">Print Learning Summary</button></div></section><div class="layout"><section class="panel"><h2>Recommended topics to explore further</h2><ul class="review-list">'+suggestions+'</ul></section>'+wheel()+'</div><h2 style="margin-top:24px">Key learning points</h2><div class="results-grid">'+cards+'</div><details class="panel scenario-list"><summary>Put Your Knowledge into Action</summary><p style="margin-top:12px">Choose a strategy that could help in each fictional school scenario.</p><div class="scenarios">'+scenarioOrder.map(scenarioCard).join('')+'</div></details>';
+  document.getElementById('print').onclick=()=>window.print();
+  document.querySelectorAll('.scenario-form').forEach(form=>{
+    const button=form.querySelector('button');
+    form.onchange=()=>{ button.disabled=false; };
+    form.onsubmit=event=>{
+      event.preventDefault();
+      const feedback=form.querySelector('.feedback');
+      if(!feedback.hidden) return;
+      const selection=new FormData(form).get('strategy');
+      if(selection===null) return;
+      const scenario=scenarios[Number(form.dataset.scenario)];
+      const correct=Number(selection)===scenario[2];
+      feedback.textContent=(correct?'That strategy fits. ':'Consider this strategy: '+scenario[1][scenario[2]]+'. ')+scenario[3];
+      form.querySelector('fieldset').disabled=true;
+      button.hidden=true;
+      feedback.hidden=false;
+      feedback.focus();
+    };
+  });
+  updateWheel(false);
+}
+function scenarioCard(index) {
+  const [prompt,options]=scenarios[index];
+  return '<form class="panel scenario-form" autocomplete="off" data-scenario="'+index+'"><h3>'+categories[index].name+'</h3><fieldset><legend>'+prompt+'</legend><div class="options">'+options.map((option,i)=>'<input type="radio" required name="strategy" value="'+i+'" id="scenario-'+index+'-'+i+'"><label class="choice" for="scenario-'+index+'-'+i+'">'+option+'</label>').join('')+'</div></fieldset><button class="secondary" disabled>Check Strategy</button><p class="feedback" tabindex="-1" hidden></p></form>';
+}
+function render(focus=true,scroll=true) {
+  restart.hidden=state.screen==='welcome';
+  if (state.screen==='welcome') renderWelcome();
+  else if (state.screen==='results') renderResults();
+  else renderActivity();
+  if (focus) {
+    const heading = app.querySelector('h1');
+    heading.focus({preventScroll:true});
+    if (scroll) window.scrollTo(0,0);
+  }
+}
+restart.onclick=()=>{
+  dialog.returnValue='';
+  dialog.showModal();
+};
+document.getElementById('keep-playing').onclick=()=>dialog.close('cancel');
+document.getElementById('confirm-restart').onclick=()=>dialog.close('restart');
+dialog.onclose=()=>{
+  if(dialog.returnValue!=='restart') return;
+  clearState();
+  render();
+};
+window.addEventListener('pageshow',event=>{
+  if (!event.persisted) return;
+  if (dialog.open) dialog.close('cancel');
+  clearState();
+  render(false);
+});
+clearState();
+render(false);
+</script>
+</body>
+</html>
